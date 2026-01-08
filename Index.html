@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Awan Biru Cerah</title>
+    <style>
+        /* Gaya Dasar & Latar Belakang */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%); /* Langit Biru Cerah */
+        }
+
+        /* Bekas Utama */
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        /* Gaya Jam */
+        .clock-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 2rem 4rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            color: #01579B;
+        }
+
+        #time {
+            font-size: 6rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        #date {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* Animasi Awan */
+        .cloud {
+            position: absolute;
+            background: #fff;
+            border-radius: 100px;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: #fff;
+            border-radius: 100px;
+        }
+
+        /* Variasi Bentuk Awan */
+        .cloud-1 { width: 200px; height: 60px; top: 15%; left: -250px; animation: move-clouds 25s linear infinite; }
+        .cloud-1::after { width: 100px; height: 100px; top: -50px; left: 50px; }
+        .cloud-1::before { width: 120px; height: 120px; top: -70px; left: 10px; }
+
+        .cloud-2 { width: 250px; height: 80px; top: 40%; left: -300px; animation: move-clouds 35s linear infinite; animation-delay: -5s; }
+        .cloud-2::after { width: 120px; height: 120px; top: -60px; left: 60px; }
+        .cloud-2::before { width: 140px; height: 140px; top: -80px; left: 20px; }
+
+        .cloud-3 { width: 180px; height: 50px; top: 70%; left: -200px; animation: move-clouds 20s linear infinite; animation-delay: -10s; }
+        .cloud-3::after { width: 80px; height: 80px; top: -40px; left: 40px; }
+        .cloud-3::before { width: 100px; height: 100px; top: -50px; left: 15px; }
+
+        .cloud-4 { width: 300px; height: 100px; top: 10%; left: -400px; animation: move-clouds 45s linear infinite; animation-delay: -15s; opacity: 0.5; }
+        .cloud-4::after { width: 150px; height: 150px; top: -70px; left: 80px; }
+        .cloud-4::before { width: 170px; height: 170px; top: -90px; left: 30px; }
+
+        @keyframes move-clouds {
+            from { transform: translateX(0vw); }
+            to { transform: translateX(130vw); }
+        }
+
+        /* Responsif untuk Mobile */
+        @media (max-width: 600px) {
+            #time { font-size: 3.5rem; }
+            #date { font-size: 1rem; }
+            .clock-card { padding: 1.5rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemen Awan Animasi -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+
+    <!-- Paparan Jam -->
+    <div class="container">
+        <div class="clock-card">
+            <p id="time">00:00:00</p>
+            <p id="date">MEMUATKAN TARIKH...</p>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Format Masa
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('time').textContent = timeString;
+
+            // Format Tarikh (Bahasa Melayu)
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('ms-MY', options);
+            document.getElementById('date').textContent = dateString;
+        }
+
+        // Jalankan setiap saat
+        setInterval(updateClock, 1000);
+        
+        // Panggil sekali gus semasa mula
+        updateClock();
+    </script>
+</body>
+</html>
